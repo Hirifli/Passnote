@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>PassNote</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306b6d4'/%3E%3Cpath d='M50 28C41.1634 28 34 35.1634 34 44C34 50.0863 37.4022 55.3672 42.4 58.056V72L50 78L57.6 72V58.056C62.5978 55.3672 66 50.0863 66 44C66 35.1634 58.8366 28 50 28ZM50 50C46.6863 50 44 47.3137 44 44C44 40.6863 46.6863 38 50 38C53.3137 38 56 40.6863 56 44C56 47.3137 53.3137 50 50 50Z' fill='white'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                50: '#ecfeff',
+                100: '#cffafe',
+                200: '#a5f3fc',
+                300: '#67e8f9',
+                400: '#22d3ee',
+                500: '#06b6d4',
+                600: '#0891b2',
+                700: '#0e7490',
+                800: '#155e75',
+                900: '#164e63',
+              },
+              gray: {
+                50: '#f9fafb',
+                100: '#f3f4f6',
+                200: '#e5e7eb',
+                300: '#d1d5db',
+                400: '#9ca3af',
+                500: '#6b7280',
+                600: '#4b5563',
+                700: '#374151',
+                800: '#1f2937',
+                900: '#111827',
+              }
+            },
+            animation: {
+              'fade-in': 'fade-in 0.2s ease-out forwards',
+            },
+            keyframes: {
+              'fade-in': {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+      }
+      .dark body {
+        background-color: #020617;
+      }
+
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Static Mesh Background - Performance Optimized */
+      .mesh-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 10% 20%, rgba(6,182,212,0.08), transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(168,85,247,0.05), transparent 40%);
+        z-index: -1;
+      }
+      .dark .mesh-bg {
+         background: radial-gradient(circle at 10% 20%, rgba(6,182,212,0.05), transparent 40%),
+                     radial-gradient(circle at 90% 80%, rgba(29,78,216,0.08), transparent 40%);
+      }
+
+      /* Performance-First Glass Classes */
+      /* REMOVED backdrop-filter from base glass to ensure 60fps scrolling */
+      
+      .glass {
+        background: rgba(255, 255, 255, 0.96); /* Higher opacity for solid feel */
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+      .dark .glass {
+        background: rgba(15, 23, 42, 0.96);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Card - High Performance: No Blur, just opacity */
+      .glass-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      .dark .glass-card {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      /* Input */
+      .glass-input {
+        background: #f1f5f9;
+        border: 1px solid transparent; 
+      }
+      .dark .glass-input {
+        background: rgba(17, 24, 39, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-slate-800 dark:text-slate-100">
+    <div class="mesh-bg"></div>
+    <div id="root" class="relative z-10 h-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

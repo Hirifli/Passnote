@@ -1,0 +1,5 @@
+{
+  "name": "PassNote",
+  "description": "A Material You styled password manager with encryption, categorization, and secure local storage.",
+  "requestFramePermissions": []
+}
